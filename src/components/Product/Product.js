@@ -1,13 +1,13 @@
 import styles from './Product.module.scss';
 import ProductImage from '../ProductImage/ProductImage';
-import ProductForm from '../ProductForm/ProductFrom';
+import ProductForm from '../ProductForm/ProductForm';
+
 import { useState } from 'react';
+import PropTypes from "prop-types";
 
 const Product = props => {
   const [currentColor, setCurrentColor] = useState(props.colors[0]);
   const [currentSize, setCurrentSize] = useState(props.sizes[0].name);
-
-  
 
   const getPrice = () => {
     return props.basePrice + props.sizes.find(element => element.name === currentSize).additionalPrice;
@@ -32,7 +32,7 @@ const Product = props => {
 
   return (
     <article className={styles.product}>
-      <ProductImage title={props.title} src={`${process.env.PUBLIC_URL}/images/products/shirt-${props.name}--${currentColor}.jpg`} />
+      <ProductImage title={props.title} name={props.name} color={currentColor} />
       <div>
         <header>
           <h2 className={styles.name}>{props.title}</h2>
@@ -42,6 +42,14 @@ const Product = props => {
       </div>
     </article>
   )
+};
+
+Product.propTypes = {
+  title: PropTypes.string.isRequired,
+  basePrice: PropTypes.number.isRequired,
+  sizes: PropTypes.array.isRequired,
+  name: PropTypes.string.isRequired,
+  colors: PropTypes.array.isRequired
 };
 
 export default Product;
