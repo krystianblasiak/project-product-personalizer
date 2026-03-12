@@ -45,21 +45,3 @@ const Product = props => {
 };
 
 export default Product;
-
-/*<form onSubmit={prepareSummary}>
-          <div className={styles.sizes}>
-            <h3 className={styles.optionLabel}>Sizes</h3>
-            <ul className={styles.choices}>
-              {props.sizes.map(size => <li key={size.name}><button type="button" className={clsx(size.name === currentSize && styles.active)} onClick={sizeChange => {setCurrentSize(size.name)}}>{size.name}</button></li>)}
-            </ul>
-          </div>
-          <div className={styles.colors}>
-            <h3 className={styles.optionLabel}>Colors</h3>
-            <ul className={styles.choices}>
-              {props.colors.map(color => <li key={color}><button type="button" className={clsx(prepareColorClassName(color), color === currentColor && styles.active)} onClick={colorChange=> {setCurrentColor(color)}} /></li>)}
-            </ul>
-          </div>
-          <Button className={styles.button}>
-            <span className="fa fa-shopping-cart" />
-          </Button>
-        </form>*/
