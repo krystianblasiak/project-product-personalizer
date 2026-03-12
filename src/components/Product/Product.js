@@ -1,16 +1,13 @@
 import styles from './Product.module.scss';
-import clsx from 'clsx';
-import Button from '../Button/Button';
 import ProductImage from '../ProductImage/ProductImage';
+import ProductForm from '../ProductForm/ProductFrom';
 import { useState } from 'react';
 
 const Product = props => {
   const [currentColor, setCurrentColor] = useState(props.colors[0]);
   const [currentSize, setCurrentSize] = useState(props.sizes[0].name);
 
-  const prepareColorClassName = color => {
-    return styles["color" + color[0].toUpperCase() + color.substr(1).toLowerCase()];
-  };
+  
 
   const getPrice = () => {
     return props.basePrice + props.sizes.find(element => element.name === currentSize).additionalPrice;
@@ -41,7 +38,15 @@ const Product = props => {
           <h2 className={styles.name}>{props.title}</h2>
           <span className={styles.price}>Price: {getPrice()}$</span>
         </header>
-        <form onSubmit={prepareSummary}>
+        <ProductForm onSubmit={prepareSummary} sizes={props.sizes} currentSize={currentSize} setCurrentSize={setCurrentSize} colors={props.colors} currentColor={currentColor} setCurrentColor={setCurrentColor} ></ProductForm>
+      </div>
+    </article>
+  )
+};
+
+export default Product;
+
+/*<form onSubmit={prepareSummary}>
           <div className={styles.sizes}>
             <h3 className={styles.optionLabel}>Sizes</h3>
             <ul className={styles.choices}>
@@ -57,10 +62,4 @@ const Product = props => {
           <Button className={styles.button}>
             <span className="fa fa-shopping-cart" />
           </Button>
-        </form>
-      </div>
-    </article>
-  )
-};
-
-export default Product;
+        </form>*/
